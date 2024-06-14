@@ -13,7 +13,7 @@ of the PINN [2]. The direct solution is compared and
 estimated from the residuals of the epochs of the machine learning
 process, and the data is feed-forwarded from the PINN to scalable solutions. After validation and verification of the network at varying grid resolutions and time resolutions, the final prediction for the 1D Burgers' equation is solved and compared to the exact solution.
 
-![Equation](https://latex.codecogs.com/png.latex?\frac{\partial%20u}{\partial%20t}%20+%20u\frac{\partial%20u}{\partial%20x}%20=%20\nu%20\frac{\partial^20u}{\partial%20x^2})
+![Equation](https://latex.codecogs.com/png.latex?\frac{\partial%20u}{\partial%20t}%20+%20u\frac{\partial%20u}{\partial%20x}%20=%20\nu%20\frac{\partial^2%20u}{\partial%20x^2})
 
 Derived by Harry Bateman [3], the solution for \(f^{+}=2, f^{-}=0, c=1\) results to the following analytical solution to the PDE.
 
