@@ -119,7 +119,7 @@ conditions, balancing accuracy and computation.
 the flow field of the Burgers equation using standard supervised,supervised extended and
 standard unsupervised PINNs.
 
-**2. Accurate Solution Capture:**Ensure the PINN model accurately
+**2. Accurate Solution Capture:** Ensure the PINN model accurately
 replicates the analytical solutions of the Burgers equation
 
 
