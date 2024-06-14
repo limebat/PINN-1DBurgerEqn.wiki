@@ -1,4 +1,4 @@
-# Global Objective {#global-objective .unnumbered}
+[# Global Objective {#global-objective .unnumbered}
 
 The prediction and simulation of fluid partial differential equations
 (PDEs) are inherently challenging due to the nonlinear nature of the
@@ -135,4 +135,4 @@ by optimizing the network architecture and training parameters.
 
 **6. Visualization and Comparison:** Visualize the flowfield solution,
 comparing it with analytical solutions to differences within numerical
-simulation.
+simulation.](https://github.com/limebat/PINN-1DBurgerEqn/wiki/test)
