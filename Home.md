@@ -54,7 +54,13 @@ labeled data (initial and boundary conditions for CFD applications). The
 loss is only derived from the residuals to base a solution on learned
 behaviors, eg. input-output pairs.
 
-$$mathcal{L}_{\text{PDE}} = \frac{1}{M} \sum_{j=1}^{M} \left( u_t(x_j, t_j) + u(x_j, t_j) u_x(x_j, t_j) - \nu u_{xx}(x_j, t_j) \right)^2 \mathcal{L} = \mathcal{L}_{\text{PDE}}$$
+$$
+\mathcal{L}_{\text{PDE}} = \frac{1}{M} \sum_{j=1}^{M} \left( u_t(x_j, t_j) + u(x_j, t_j) u_x(x_j, t_j) - \nu u_{xx}(x_j, t_j) \right)^2
+$$
+
+$$
+\mathcal{L} = \mathcal{L}_{\text{PDE}}
+$$
 
 ##  Standard supervised PINN
 
