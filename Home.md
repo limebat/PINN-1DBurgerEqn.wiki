@@ -15,7 +15,7 @@ process, and the data is feed-forwarded from the PINN to scalable solutions. Aft
 
 ![Equation](https://latex.codecogs.com/png.latex?\frac{\partial%20u}{\partial%20t}%20+%20u\frac{\partial%20u}{\partial%20x}%20=%20\nu%20\frac{\partial^20u}{\partial%20x^2})
 
-Derived by Harry Bateman [1], the solution for \(f^{+}=2, f^{-}=0, c=1\) results to the following analytical solution to the PDE.
+Derived by Harry Bateman [3], the solution for \(f^{+}=2, f^{-}=0, c=1\) results to the following analytical solution to the PDE.
 
 ![Equation](https://latex.codecogs.com/png.latex?u(x,t)%20=%20\frac{2}{1+e^{\frac{x-t}{\nu}}})
 
@@ -75,7 +75,7 @@ predictions and labeled data) and the PDE residuals:
 # Validation and Verification
 
 Comparison with Analytical Solutions - Available from Harry Bateman
-[1].
+[3].
 
 Sampling and Convergence Analysis - Collocation is important to capture
 regions of high complexity such as regions where significant changes or
@@ -117,6 +117,6 @@ simulation.
 
 # References
 
-1. H. Bateman. "Some Recent Researches on the Motion of Fluids". In: Monthly Weather Review 43.4 (Jan. 1915), p. 163.
-2. J. Biazar, Z. Ayati, and S. Shahbazi. "Solution of the Burgers Equation by the Method of Lines". In: American Journal of Numerical Analysis 2 (Jan. 2014), pp. 1-3.
-3. Z. Meng, Q. Qian, M. Xu, B. Yu, A. R. Yıldız, and S. Mirjalili. "PINN-FORM: A new physics-informed neural network for reliability analysis with partial differential equation". In: Computer Methods in Applied Mechanics and Engineering 414 (2023), p. 116172. ISSN: 0045-7825.
+1. J. Biazar, Z. Ayati, and S. Shahbazi. "Solution of the Burgers Equation by the Method of Lines". In: American Journal of Numerical Analysis 2 (Jan. 2014), pp. 1-3.
+2. Z. Meng, Q. Qian, M. Xu, B. Yu, A. R. Yıldız, and S. Mirjalili. "PINN-FORM: A new physics-informed neural network for reliability analysis with partial differential equation". In: Computer Methods in Applied Mechanics and Engineering 414 (2023), p. 116172. ISSN: 0045-7825.
+3. H. Bateman. "Some Recent Researches on the Motion of Fluids". In: Monthly Weather Review 43.4 (Jan. 1915), p. 163.
