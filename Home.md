@@ -7,7 +7,7 @@ application of PINNs to the 1D Burgers' PDE to further explore the topic
 of neural networks in the context of physics-informed predictions.
 
 Direct solving of the PDE is compared and given to the resolution
-methods of lines proposed by Biazar et al. [1]. The accuracy
+methods of lines proposed by Biazar et al [1]. The accuracy
 and efficiency are directly compared to the feasibility and prediction
 of the PINN [2]. The direct solution is compared and
 estimated from the residuals of the epochs of the machine learning
