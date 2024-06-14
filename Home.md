@@ -133,6 +133,6 @@ with uncertainties in initial and boundary conditions
 **5. Optimized Training:** Balance accuracy and computational efficiency
 by optimizing the network architecture and training parameters.
 
-**6. Visualization and Comparison:**Visualize the flowfield solution,
+**6. Visualization and Comparison:** Visualize the flowfield solution,
 comparing it with analytical solutions to differences within numerical
 simulation.
