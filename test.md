@@ -1,8 +1,4 @@
-<script type="text/javascript"
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
-
-# Global Objective {#global-objective .unnumbered}
+# Global Objective
 
 The prediction and simulation of fluid partial differential equations
 (PDEs) are inherently challenging due to the nonlinear nature of the
@@ -11,28 +7,17 @@ application of PINNs to the 1D Burgers' PDE to further explore the topic
 of neural networks in the context of physics-informed predictions.
 
 Direct solving of the PDE is compared and given to the resolution
-methods of lines proposed by Biazar et al. [@BiazarBERGER]. The accuracy
+methods of lines proposed by Biazar et al. [1]. The accuracy
 and efficiency are directly compared to the feasibility and prediction
-of the PINN [@MENG2023116172]. The direct solution is compared and
+of the PINN [2]. The direct solution is compared and
 estimated from the residuals of the epochs of the machine learning
-process, and the data is feed-forwarded from the PDE residuals to
-epochs. The final prediction for the 1D Burgers' equation is solved and
-compared to the exact solution.
+process, and the data is feed-forwarded from the PINN to scalable solutions. After validation and verification of the network at varying grid resolutions and time resolutions, the final prediction for the 1D Burgers' equation is solved and compared to the exact solution.
 
-<p>
-  \[
-    \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} = \nu \frac{\partial^2 u}{\partial x^2}
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\frac{\partial%20u}{\partial%20t}%20+%20u\frac{\partial%20u}{\partial%20x}%20=%20\nu%20\frac{\partial^20u}{\partial%20x^2})
 
-Derived by Harry Bateman [@harryBateman1915], the solution for $f^{+}=2, f^{-}=0, c=1$ results to the following analytical
-solution to the PDE.
+Derived by Harry Bateman [1], the solution for \(f^{+}=2, f^{-}=0, c=1\) results to the following analytical solution to the PDE.
 
-<p>
-  \[
-    u(x,t) = \frac{2}{1+e^{\frac{x-t}{\nu}}}
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?u(x,t)%20=%20\frac{2}{1+e^{\frac{x-t}{\nu}}})
 
 # Pre-processing strategem
 
@@ -61,60 +46,36 @@ labeled data (initial and boundary conditions for CFD applications). The
 loss is only derived from the residuals to base a solution on learned
 behaviors, eg. input-output pairs.
 
-<p>
-  \[
-    \mathcal{L}_{\text{PDE}} = \frac{1}{M} \sum_{j=1}^{M} \left( u_t(x_j, t_j) + u(x_j, t_j) u_x(x_j, t_j) - \nu u_{xx}(x_j, t_j) \right)^2
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}_{\text{PDE}}%20=%20\frac{1}{M}%20\sum_{j=1}^{M}%20\left(%20u_t(x_j,%20t_j)%20+%20u(x_j,%20t_j)%20u_x(x_j,%20t_j)%20-%20\nu%20u_{xx}(x_j,%20t_j)%20\right)^2)
 
-<p>
-  \[
-    \mathcal{L} = \mathcal{L}_{\text{PDE}}
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}%20=%20\mathcal{L}_{\text{PDE}})
 
-##  Standard supervised PINN
+## Standard supervised PINN
 
 In supervised learning, the CNN of the model is based on labeled data,
 and when coupled with the residual function, the model will fit and form
 properly.
 
-<p>
-  \[
-    \mathcal{L}_{\text{data}} = \frac{1}{N} \sum_{i=1}^{N} \left( u_{\text{pred}}(x_i, t_i) - u_{\text{data}}(x_i, t_i) \right)^2
-  \]
-</p>
-K is thhe number of boundary condition points, which are in the
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}_{\text{data}}%20=%20\frac{1}{N}%20\sum_{i=1}^{N}%20\left(%20u_{\text{pred}}(x_i,%20t_i)%20-%20u_{\text{data}}(x_i,%20t_i)%20\right)^2)
+K is the number of boundary condition points, which are in the
 beginning and specified. M is the number of collocation points specified
 for the PDE. N is the number of data points
 
-<p>
-  \[
-    \mathcal{L} = \mathcal{L}_{\text{data}} + \mathcal{L}_{\text{PDE}}
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}%20=%20\mathcal{L}_{\text{data}}%20+%20\mathcal{L}_{\text{PDE}})
 
 ## Supervised Extended PINN
 
 The loss function is a combination of the data loss (difference between
 predictions and labeled data) and the PDE residuals:
 
-<p>
-  \[
-    \mathcal{L}_{\text{BC}} = \frac{1}{K} \sum_{k=1}^{K} \left( u_{\text{pred}}(x_{b_k}, t_{b_k}) - u_{b_k} \right)^2
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}_{\text{BC}}%20=%20\frac{1}{K}%20\sum_{k=1}^{K}%20\left(%20u_{\text{pred}}(x_{b_k},%20t_{b_k})%20-%20u_{b_k}%20\right)^2)
 
-<p>
-  \[
-    \mathcal{L} = \mathcal{L}_{\text{data}} + \mathcal{L}_{\text{PDE}} + \mathcal{L}_{\text{BC}}
-  \]
-</p>
+![Equation](https://latex.codecogs.com/png.latex?\mathcal{L}%20=%20\mathcal{L}_{\text{data}}%20+%20\mathcal{L}_{\text{PDE}}%20+%20\mathcal{L}_{\text{BC}})
 
 # Validation and Verification
 
 Comparison with Analytical Solutions - Available from Harry Bateman
-[@harryBateman1915].
+[1].
 
 Sampling and Convergence Analysis - Collocation is important to capture
 regions of high complexity such as regions where significant changes or
@@ -153,3 +114,9 @@ by optimizing the network architecture and training parameters.
 **6. Visualization and Comparison:** Visualize the flowfield solution,
 comparing it with analytical solutions to differences within numerical
 simulation.
+
+# References
+
+1. H. Bateman. "Some Recent Researches on the Motion of Fluids". In: Monthly Weather Review 43.4 (Jan. 1915), p. 163.
+2. J. Biazar, Z. Ayati, and S. Shahbazi. "Solution of the Burgers Equation by the Method of Lines". In: American Journal of Numerical Analysis 2 (Jan. 2014), pp. 1-3.
+3. Z. Meng, Q. Qian, M. Xu, B. Yu, A. R. Yıldız, and S. Mirjalili. "PINN-FORM: A new physics-informed neural network for reliability analysis with partial differential equation". In: Computer Methods in Applied Mechanics and Engineering 414 (2023), p. 116172. ISSN: 0045-7825.
